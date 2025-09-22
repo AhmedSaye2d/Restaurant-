@@ -1,0 +1,41 @@
+﻿@model WebApplication1.Models.OrderViewModel
+
+<div class="container mt-4">
+    <h2 class="fw-bold text-primary mb-4">🛒 My Cart</h2>
+
+    @if (Model == null || !Model.OrderItems.Any())
+    {
+        <p class="text-muted">Cart is empty</p>
+    }
+    else
+    {
+        <table class="table table-bordered shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.OrderItems)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.Price.ToString("C")</td>
+                        <td>@(item.Quantity* item.Price).ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="text-end mt-3">
+            <h4>Total: <span class="text-success">@Model.TotalAmount.ToString("C")</span></h4>
+            <form asp-action="PlaceOrder" method="post">
+                <button type="submit" class="btn btn-success">Checkout</button>
+            </form>
+        </div>
+    }
+</div>

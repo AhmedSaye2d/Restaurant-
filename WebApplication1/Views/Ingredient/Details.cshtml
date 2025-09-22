@@ -1,0 +1,47 @@
+﻿@model Ingredient
+@{
+    ViewBag.Title = "Details";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg rounded-3">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0">@Model.Name Details</h2>
+        </div>
+
+        <div class="card-body">
+            @if (Model.ProductIngredients != null && Model.ProductIngredients.Any())
+            {
+                <h4 class="text-secondary mb-3">Products Containing @Model.Name</h4>
+
+                <table class="table table-hover table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Description</th>
+                            <th class="text-end">Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var pi in Model.ProductIngredients)
+                        {
+                            <tr>
+                                <td>@pi.Product.Name</td>
+                                <td>@pi.Product.Description</td>
+                                <td class="text-end">@pi.Product.Price.ToString("C")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted">No products associated with this ingredient.</p>
+            }
+        </div>
+
+        <div class="card-footer text-end">
+            <a asp-action="Index" class="btn btn-secondary">⬅ Back To List</a>
+        </div>
+    </div>
+</div>

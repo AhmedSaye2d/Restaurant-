@@ -1,0 +1,107 @@
+﻿@model Product
+
+@{
+    ViewBag.Title = $"{ViewBag.Operation} Menu Item";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg border-0 rounded-3">
+        <!-- Header -->
+        <div class="card-header bg-gradient bg-primary text-white d-flex justify-content-between align-items-center">
+            <h3 class="mb-0"><i class="bi bi-pencil-square me-2"></i>@ViewBag.Operation Menu Item</h3>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body">
+            <form asp-action="AddEdit" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="ProductId" />
+                <input type="hidden" asp-for="CategoryId" />
+
+                <!-- Name -->
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label fw-semibold"></label>
+                    <input asp-for="Name" class="form-control" placeholder="Enter product name" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label fw-semibold"></label>
+                    <textarea asp-for="Description" class="form-control" rows="3" placeholder="Write a short description..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+
+                <!-- Price & Stock -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Price" class="form-label fw-semibold"></label>
+                        <input asp-for="Price" class="form-control" placeholder="0.00" />
+                        <span asp-validation-for="Price" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Stock" class="form-label fw-semibold">Quantity In Stock</label>
+                        <input asp-for="Stock" class="form-control" placeholder="e.g. 50" />
+                        <span asp-validation-for="Stock" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="mb-3">
+                    <label for="imageUpload" class="form-label fw-semibold">Upload Image</label>
+                    <input type="file" class="form-control" id="imageUpload" asp-for="ImageFile" />
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <div class="mt-2">
+                            <img src="~/images/@Model.ImageUrl" alt="Current Image" class="img-thumbnail shadow-sm" style="max-height:150px;" />
+                        </div>
+                    }
+                </div>
+
+                <div class="row">
+                    <!-- Category -->
+                    <div class="col-md-6 mb-3">
+                        <h5 class="fw-bold text-primary"><i class="bi bi-tags me-2"></i>Category</h5>
+                        <div class="border rounded-3 p-3 bg-light">
+                            @foreach (Category category in ViewBag.Categories)
+                            {
+                                var isChecked = Model.CategoryId == category.CategoryId;
+                                <div class="form-check mb-1">
+                                    <input type="radio" class="form-check-input" id="cat_@category.CategoryId"
+                                           name="catId" value="@category.CategoryId" @(isChecked ? "checked" : "") />
+                                    <label class="form-check-label" for="cat_@category.CategoryId">@category.Name</label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Ingredients -->
+                    <div class="col-md-6 mb-3">
+                        <h5 class="fw-bold text-primary"><i class="bi bi-list-check me-2"></i>Ingredients</h5>
+                        <div class="border rounded-3 p-3 bg-light" style="max-height:220px; overflow-y:auto;">
+                            @foreach (Ingredient ingredient in ViewBag.Ingredients)
+                            {
+                                var isChecked = Model.ProductIngredients != null
+                                && Model.ProductIngredients.Any(i => i.IngredientId == ingredient.IngredientId);
+                                <div class="form-check mb-1">
+                                    <input type="checkbox" class="form-check-input" id="ing_@ingredient.IngredientId"
+                                           name="ingredientIds" value="@ingredient.IngredientId" @(isChecked ? "checked" : "") />
+                                    <label class="form-check-label" for="ing_@ingredient.IngredientId">@ingredient.Name</label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex justify-content-end gap-3 mt-4">
+                    <a asp-action="Index" asp-controller="Product" class="btn btn-outline-secondary px-4">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-success px-4">
+                        <i class="bi bi-save"></i> Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
